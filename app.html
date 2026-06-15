@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Race Pace Predictor</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(160deg, #1f3d2b, #2f5d3a);
+    color: #243010;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 16px;
+  }
+  .app {
+    background: #ffffff;
+    width: 100%;
+    max-width: 520px;
+    border-radius: 16px;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.3);
+    overflow: hidden;
+  }
+  header {
+    background: #1f3d2b;
+    color: #fff;
+    padding: 26px 28px;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.6rem; }
+  header h1 span { color: #c6f068; }
+  header p { margin: 0; color: #b9d3bf; font-size: 0.92rem; }
+  .body { padding: 26px 28px; }
+  label { display:block; font-weight:bold; margin: 14px 0 6px; color:#2f5d3a; }
+  .row { display:flex; gap:10px; }
+  input, select {
+    width:100%; padding:11px 12px; border:2px solid #d4e0d6;
+    border-radius:9px; font-size:1rem; font-family:inherit;
+  }
+  input:focus, select:focus { outline:none; border-color:#6aa84f; }
+  .time-row input { text-align:center; }
+  button {
+    width:100%; margin-top:22px; padding:14px;
+    background:#6aa84f; color:#fff; border:none; border-radius:10px;
+    font-size:1.05rem; font-weight:bold; cursor:pointer; transition: background .15s;
+  }
+  button:hover { background:#558a3e; }
+  .presets { margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; }
+  .presets button {
+    width:auto; flex:1; margin-top:0; padding:8px 6px; font-size:.8rem;
+    background:#eef4ec; color:#2f5d3a; border:1px solid #cfe0cd;
+  }
+  .presets button:hover { background:#dcebd8; background:#ddeed7; }
+  .results { margin-top:24px; display:none; }
+  .pace-banner {
+    background:#243010; color:#c6f068; text-align:center;
+    padding:18px; border-radius:11px; margin-bottom:18px;
+  }
+  .pace-banner .big { font-size:2rem; font-weight:bold; }
+  .pace-banner small { color:#b9d3bf; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { padding:11px 8px; text-align:left; border-bottom:1px solid #e8efe6; }
+  th { color:#6b7a5a; font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; }
+  td.dist { font-weight:bold; color:#2f5d3a; }
+  td.time { text-align:right; font-variant-numeric: tabular-nums; font-size:1.05rem; }
+  .note { font-size:.78rem; color:#8a9a7c; margin-top:16px; line-height:1.5; }
+  .err { color:#b3402f; font-size:.85rem; margin-top:10px; display:none; }
+</style>
+</head>
+<body>
+
+  <div class="app">
+    <header>
+      <h1>Race Pace <span>Predictor</span></h1>
+      <p>Enter one recent run and see your predicted times at every distance.</p>
+    </header>
+
+    <div class="body">
+      <label for="dist">Distance of your recent run</label>
+      <div class="row">
+        <input type="number" id="dist" placeholder="e.g. 3.1" step="0.01" min="0.1">
+        <select id="unit" style="max-width:110px;">
+          <option value="mi">miles</option>
+          <option value="km">km</option>
+        </select>
+      </div>
+      <div class="presets">
+        <button data-mi="3.107">5K</button>
+        <button data-mi="6.214">10K</button>
+        <button data-mi="13.109">Half</button>
+        <button data-mi="26.219">Full</button>
+      </div>
+
+      <label>Time it took (h : m : s)</label>
+      <div class="row time-row">
+        <input type="number" id="hh" placeholder="hh" min="0">
+        <input type="number" id="mm" placeholder="mm" min="0" max="59">
+        <input type="number" id="ss" placeholder="ss" min="0" max="59">
+      </div>
+
+      <div class="err" id="err"></div>
+      <button onclick="predict()">Predict My Times</button>
+
+      <div class="results" id="results">
+        <div class="pace-banner">
+          <div class="big" id="paceVal">--</div>
+          <small id="paceUnit">per mile</small>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Race</th><th style="text-align:right;">Predicted Time</th></tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+        <p class="note">Predictions use Riegel's formula (T₂ = T₁ × (D₂ / D₁)<sup>1.06</sup>),
+           the same model running coaches use to estimate race times across distances.
+           Real results depend on training, terrain, and race-day conditions — treat these as
+           ballpark goals, not guarantees.</p>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Let the preset buttons auto-fill the distance field
+  document.querySelectorAll('.presets button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var mi = parseFloat(b.getAttribute('data-mi'));
+      document.getElementById('unit').value = 'mi';
+      document.getElementById('dist').value = mi;
+    });
+  });
+
+  var RACES = [
+    { name: '5K',             mi: 3.10686 },
+    { name: '10K',            mi: 6.21371 },
+    { name: 'Half Marathon',  mi: 13.1094 },
+    { name: 'Full Marathon',  mi: 26.2188 }
+  ];
+
+  function fmt(totalSeconds){
+    totalSeconds = Math.round(totalSeconds);
+    var h = Math.floor(totalSeconds / 3600);
+    var m = Math.floor((totalSeconds % 3600) / 60);
+    var s = totalSeconds % 60;
+    var mm = (m < 10 && h > 0) ? '0'+m : m;
+    var ss = s < 10 ? '0'+s : s;
+    return h > 0 ? h+':'+mm+':'+ss : m+':'+ss;
+  }
+
+  function predict(){
+    var err = document.getElementById('err');
+    err.style.display = 'none';
+
+    var dist = parseFloat(document.getElementById('dist').value);
+    var unit = document.getElementById('unit').value;
+    var h = parseInt(document.getElementById('hh').value) || 0;
+    var m = parseInt(document.getElementById('mm').value) || 0;
+    var s = parseInt(document.getElementById('ss').value) || 0;
+    var totalSec = h*3600 + m*60 + s;
+
+    if (!dist || dist <= 0) { return showErr('Please enter how far you ran.'); }
+    if (totalSec <= 0)      { return showErr('Please enter the time it took.'); }
+
+    // Convert everything to miles
+    var distMi = unit === 'km' ? dist * 0.621371 : dist;
+
+    // Pace per mile
+    var paceSecPerMi = totalSec / distMi;
+    document.getElementById('paceVal').textContent = fmt(paceSecPerMi) + ' /mi';
+    document.getElementById('paceUnit').textContent =
+        'that\u2019s ' + fmt(paceSecPerMi * 0.621371) + ' per km';
+
+    // Predict each race with Riegel's formula
+    var rows = '';
+    RACES.forEach(function(r){
+      var predicted = totalSec * Math.pow(r.mi / distMi, 1.06);
+      rows += '<tr><td class="dist">'+r.name+'</td><td class="time">'+fmt(predicted)+'</td></tr>';
+    });
+    document.getElementById('tableBody').innerHTML = rows;
+    document.getElementById('results').style.display = 'block';
+  }
+
+  function showErr(msg){
+    var err = document.getElementById('err');
+    err.textContent = msg;
+    err.style.display = 'block';
+    document.getElementById('results').style.display = 'none';
+  }
+</script>
+</body>
+</html>

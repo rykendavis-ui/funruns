@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why I Run — Ryken Davis</title>
+
+  <!-- Link to MY OWN stylesheet (written from scratch, not Bootstrap) -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Tableau's script that powers the interactive graph below -->
+  <script type="module"
+    src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+
+<body>
+
+  <!-- ===== NAV BAR (div #1) — includes on-page anchors + link back to pro site ===== -->
+  <div class="topbar" id="top">
+    <span class="brand">Why I Run</span>
+    <nav>
+      <a href="#story">My Story</a>
+      <a href="#training">Training</a>
+      <a href="#video">Watch</a>
+      <a href="#data">Data</a>
+      <a href="app.html">Pace App</a>
+      <a href="index.html">&larr; Back to Portfolio</a>
+    </nav>
+  </div>
+
+  <!-- ===== HERO (div #2) — custom background IMAGE lives here via CSS ===== -->
+  <div class="hero">
+    <div class="hero-text">
+      <h1>From Zero to 13.1 Miles</h1>
+      <p>How I went from never running to finishing my first half marathon this year.</p>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CONTENT (div #3 — the centered container) ===== -->
+  <div class="container">
+
+    <!-- ----- STORY SECTION (anchor target: #story) ----- -->
+    <section class="card" id="story">
+      <h2>My Story</h2>
+      <p>I started running at the beginning of this year with no background in it at all —
+         I could barely make it a mile without stopping. What started as a way to clear my head
+         between classes and work shifts turned into something I genuinely look forward to.
+         A few months in, I lined up for the DROP13 Half Marathon with friends and crossed the
+         finish line at 13.1 miles. This page is a little corner of the internet about why I love it.</p>
+
+      <img class="photo" src="images/race-group.png"
+           alt="Ryken and friends after finishing the DROP13 Half Marathon">
+      <p class="caption">Post-race with the crew at the DROP13 Half Marathon.</p>
+    </section>
+
+    <!-- ----- TRAINING SECTION: ordered list with nested unordered lists ----- -->
+    <section class="card" id="training">
+      <h2>My Beginner Training Plan</h2>
+      <p>Here's roughly how I built up over the months. Each phase had a few focuses:</p>
+
+      <ol>
+        <li>Phase 1 — Just Move (Weeks 1–4)
+          <ul>
+            <li>Run/walk intervals: 1 minute running, 2 minutes walking</li>
+            <li>Three short sessions a week, no pace pressure</li>
+            <li>Goal: build the habit, not the speed</li>
+          </ul>
+        </li>
+        <li>Phase 2 — Build the Base (Weeks 5–10)
+          <ul>
+            <li>One longer run each week, adding about 10% distance weekly</li>
+            <li>Easy conversational pace for most miles</li>
+            <li>First time running a full 5K without stopping</li>
+          </ul>
+        </li>
+        <li>Phase 3 — Go Long (Weeks 11–16)
+          <ul>
+            <li>Weekend long runs stretching toward 10+ miles</li>
+            <li>Learning to fuel and hydrate mid-run</li>
+            <li>Dialing in race-day pacing and gear</li>
+          </ul>
+        </li>
+      </ol>
+      <a class="toplink" href="#top">&uarr; Back to top</a>
+    </section>
+
+    <!-- ----- VIDEO SECTION: embedded YouTube video (anchor: #video) ----- -->
+    <section class="card" id="video">
+      <h2>Running Form for Beginners</h2>
+      <p>This is one of the most helpful videos I found early on — good running form makes
+         everything easier and helps you avoid injury.</p>
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/qjzJVz_n4sk"
+          title="How To Run Properly — Running Technique Tips for Beginners"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+      </div>
+      <a class="toplink" href="#top">&uarr; Back to top</a>
+    </section>
+
+    <!-- ----- DATA SECTION: live interactive Tableau graph (anchor: #data) ----- -->
+    <section class="card" id="data">
+      <h2>Marathon Finish Times by Age &amp; Gender</h2>
+      <p>I love digging into running data. This is a live, interactive Tableau dashboard
+         (try hovering and clicking) showing 2023 marathon finish times broken down by age and gender.</p>
+      <tableau-viz
+        id="tableauViz"
+        src="https://public.tableau.com/views/2023MarathonFinishTimes/Number"
+        width="100%"
+        height="700"
+        toolbar="bottom"
+        hide-tabs>
+      </tableau-viz>
+      <p class="caption">Source: public visualization on Tableau Public.</p>
+      <a class="toplink" href="#top">&uarr; Back to top</a>
+    </section>
+
+    <!-- ----- CALL TO THE WEB APP ----- -->
+    <section class="card">
+      <h2>Try My Pace Calculator</h2>
+      <p>I built a little web app that predicts your race times across distances based on one
+         recent run. Give it a try:</p>
+      <p><a class="toplink" href="app.html">&rarr; Open the Race Pace Predictor</a></p>
+    </section>
+
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <div class="footer">
+    <p>Made from scratch by Ryken Davis · 2026 ·
+       <a href="index.html" style="color:#c6f068;">Return to my portfolio</a></p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+/* ===================================================================
+   styles.css  —  hand-written stylesheet for scratch.html
+   Theme: running / track-and-trail. No Bootstrap used here.
+   =================================================================== */
+
+/* ---- Custom background color for the whole page ---- */
+body {
+  background-color: #f4f7f5;                 /* soft athletic off-white */
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;  /* font family */
+  color: #243010;                            /* font color (dark olive) */
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ---- Top navigation bar ---- */
+.topbar {
+  position: sticky;          /* div positioning: stays at top while scrolling */
+  top: 0;
+  background-color: #1f3d2b; /* deep forest green */
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+.topbar a {
+  color: #ffffff;            /* font color */
+  text-decoration: none;
+  margin-left: 18px;
+  font-weight: bold;
+}
+.topbar a:hover { color: #c6f068; }   /* lime hover */
+.brand {
+  color: #c6f068;            /* font color */
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+/* ---- Hero banner (a positioned div over a background image) ---- */
+.hero {
+  position: relative;        /* div positioning */
+  height: 360px;
+  background-image: url("images/race-finish.png");
+  background-size: cover;
+  background-position: center 25%;
+  display: flex;
+  align-items: flex-end;
+}
+.hero-text {
+  position: absolute;        /* div positioning: pinned inside the hero */
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(31, 61, 43, 0.85));
+  color: #ffffff;            /* font color */
+  padding: 30px 24px 18px;
+}
+.hero-text h1 {
+  margin: 0;
+  font-size: 2.4rem;
+  font-family: "Trebuchet MS", sans-serif;   /* font family */
+}
+
+/* ---- Main content container (a centered positioning div) ---- */
+.container {
+  max-width: 860px;
+  margin: 0 auto;            /* div positioning: centers the block */
+  padding: 28px 24px;
+}
+
+/* ---- Reusable content card ---- */
+.card {
+  background-color: #ffffff;
+  border-left: 6px solid #6aa84f;   /* green accent stripe */
+  border-radius: 8px;
+  padding: 22px 26px;
+  margin-bottom: 28px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* ---- Section headings ---- */
+h2 {
+  color: #2f5d3a;            /* font color */
+  font-family: "Trebuchet MS", sans-serif;
+  border-bottom: 2px solid #c6f068;
+  padding-bottom: 6px;
+}
+
+/* ---- Lists ---- */
+ol { padding-left: 22px; }
+ol > li { margin-bottom: 12px; font-weight: bold; }
+ul { font-weight: normal; }
+
+/* ---- Responsive video wrapper (keeps the YouTube embed 16:9) ---- */
+.video-wrap {
+  position: relative;        /* div positioning */
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.video-wrap iframe {
+  position: absolute;        /* div positioning: fills the wrapper */
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border: 0;
+}
+
+/* ---- Photo styling ---- */
+.photo {
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+}
+.caption {
+  font-size: 0.85rem;
+  color: #6b7a5a;            /* font color */
+  text-align: center;
+  margin-top: 6px;
+}
+
+/* ---- "Back to top" anchor link ---- */
+.toplink {
+  display: inline-block;
+  margin-top: 10px;
+  color: #2f5d3a;            /* font color */
+  font-weight: bold;
+  text-decoration: none;
+}
+.toplink:hover { text-decoration: underline; }
+
+/* ---- Footer ---- */
+.footer {
+  background-color: #1f3d2b;
+  color: #d8e8cf;            /* font color */
+  text-align: center;
+  padding: 24px;
+  margin-top: 30px;
+}
